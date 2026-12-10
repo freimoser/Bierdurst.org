@@ -2,8 +2,8 @@
 title: Wie viele Flaschen sind in einem Kasten Bier?
 slug: /bierwissen/wie-viele-flaschen-bierkasten/
 canonical: https://bierdurst.org/bierwissen/wie-viele-flaschen-bierkasten/
-meta_title: Wie viele Flaschen sind in einem Kasten Bier? | BierDurst.org
-meta_description: Übliche Bierkästen mit 20, 24 oder anderen Flaschenzahlen – abhängig von Flaschengröße und Gebinde.
+meta_title: Wie viele Flaschen hat ein Kasten Bier? | BierDurst.org
+meta_description: Ein Bierkasten enthält meist 20 Flaschen à 0,5 Liter oder 24 à 0,33 Liter. Daneben gibt es Kästen mit 11, 12, 16, 18 oder 30 Flaschen.
 category: Bierwissen
 language: de
 last_updated: '2026-08-03'

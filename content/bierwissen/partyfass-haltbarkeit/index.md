@@ -2,8 +2,8 @@
 title: Wie lange hält ein geöffnetes 5-Liter-Partyfass?
 slug: /bierwissen/partyfass-haltbarkeit/
 canonical: https://bierdurst.org/bierwissen/partyfass-haltbarkeit/
-meta_title: Wie lange hält ein geöffnetes 5-Liter-Partyfass? | BierDurst.org
-meta_description: Haltbarkeit eines geöffneten Partyfasses hängt von Zapfsystem, Sauerstoffkontakt und Kühlung ab.
+meta_title: 'Geöffnetes Partyfass: Wie lange haltbar? | BierDurst.org'
+meta_description: Wie lange ein geöffnetes 5-Liter-Partyfass hält, hängt von Zapfsystem, Sauerstoffkontakt und Kühlung ab – mit CO₂-Druck länger, ohne Druck am selben Tag.
 category: Bierwissen
 language: de
 last_updated: '2026-08-03'

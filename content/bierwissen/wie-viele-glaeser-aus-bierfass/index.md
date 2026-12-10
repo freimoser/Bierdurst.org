@@ -2,8 +2,8 @@
 title: Wie viele Gläser bekommt man aus einem Bierfass?
 slug: /bierwissen/wie-viele-glaeser-aus-bierfass/
 canonical: https://bierdurst.org/bierwissen/wie-viele-glaeser-aus-bierfass/
-meta_title: Wie viele Gläser bekommt man aus einem Bierfass? | BierDurst.org
-meta_description: Gläser aus 5, 10, 20, 30 oder 50 Litern Fassbier berechnen – inklusive Ausschankverlust.
+meta_title: Wie viele Gläser aus einem Bierfass? | BierDurst.org
+meta_description: Gläser aus 5, 10, 20, 30 oder 50 Litern Fassbier berechnen – mit Ausschankverlust. Aus 50 Litern werden theoretisch 100 Halbe, praktisch etwas weniger.
 category: Bierwissen
 language: de
 last_updated: '2026-08-03'

@@ -2,7 +2,7 @@
 title: 'Bier warm geworden und wieder gekühlt: Ist das schlimm?'
 slug: /bierwissen/bier-warm-und-wieder-kalt/
 canonical: https://bierdurst.org/bierwissen/bier-warm-und-wieder-kalt/
-meta_description: Was Temperaturschwankungen mit Geschmack und Haltbarkeit von Bier machen.
+meta_description: Ein warm gewordenes, ungeöffnetes Bier wird durch erneutes Kühlen nicht schlecht. Entscheidend sind Dauer, Licht und häufige Temperaturwechsel.
 category: Bierwissen
 language: de
 last_updated: '2026-08-03'
