@@ -8,6 +8,11 @@ const pages = defineCollection({
     title: z.string(),
     slug: z.string().regex(/^\/.+|^\/$/),
     canonical: z.url(),
+    // Zusammengelegte Seite: der Canonical-Link zeigt auf eine andere Seite,
+    // damit Google beide Adressen zu einer zusammenfasst. Das strukturierte
+    // Datenblatt behaelt weiter die eigene URL aus `canonical` -- sonst traegen
+    // zwei verschiedene Artikel dieselbe @id und widersprechen sich.
+    canonical_target: z.url().optional(),
     seo_title: z.string().max(60).optional(),
     meta_title: z.string().optional(),
     meta_description: z.string(),

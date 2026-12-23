@@ -134,7 +134,7 @@ if (breadcrumbItems.length > 1) {
 }
 const pageHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
-<BaseLayout title={title} description={entry.data.meta_description} canonical={entry.data.canonical} robots={entry.data.launch_status === 'queue' ? 'noindex, nofollow' : (entry.data.index ? 'index, follow' : 'noindex, follow')} structuredData={schemas} pageType={isHome ? 'home' : 'article'} ogImage={ogImage} ogImageAlt={entry.data.title}>
+<BaseLayout title={title} description={entry.data.meta_description} canonical={entry.data.canonical_target ?? entry.data.canonical} robots={entry.data.launch_status === 'queue' ? 'noindex, nofollow' : (entry.data.index ? 'index, follow' : 'noindex, follow')} structuredData={schemas} pageType={isHome ? 'home' : 'article'} ogImage={ogImage} ogImageAlt={entry.data.title}>
   <main id="inhalt">
     {!isHome && <div class="page-width"><Breadcrumbs items={breadcrumbItems} /></div>}
     <header class:list={['page-hero', { 'home-hero': isHome }]}>

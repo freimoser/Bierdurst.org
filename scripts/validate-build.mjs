@@ -33,6 +33,15 @@ for (const [path, file] of expectedFiles) {
 const figureIndex = JSON.parse(await readFile('data/page-figures.json', 'utf8'));
 const figureSlugs = new Set(Object.keys(figureIndex));
 
+// Zusammengelegte Seiten: Ihr Canonical zeigt bewusst auf eine andere Seite,
+// damit Google beide Adressen zu einer zusammenfasst. Erlaubt ist das nur,
+// wenn das Ziel im Manifest steht -- ein abweichender Canonical ohne Eintrag
+// bleibt ein Fehler, sonst faellt ein Tippfehler nicht mehr auf.
+const manifest = JSON.parse(await readFile('data/url-manifest.json', 'utf8'));
+const canonicalTargets = new Map(
+  manifest.filter((page) => page.canonical_target).map((page) => [page.slug, page.canonical_target])
+);
+
 const titles = new Map();
 const canonicals = new Map();
 for (const file of htmlFiles) {
@@ -54,7 +63,20 @@ for (const file of htmlFiles) {
   if (title?.includes('…')) errors.push(`Abgeschnittener Titel in ${path}: ${title}`);
   if (title && title.length > 60) errors.push(`Titel über 60 Zeichen in ${path}: ${title.length}`);
   if (title && (ogTitle !== title || twitterTitle !== title)) errors.push(`Social-Titel weicht in ${path} vom Seitentitel ab`);
-  if (path !== '/404/' && canonical !== `https://bierdurst.org${path}`) errors.push(`Falscher Canonical in ${path}: ${canonical}`);
+  const canonicalTarget = canonicalTargets.get(path);
+  if (path !== '/404/') {
+    const erwartet = canonicalTarget ?? `https://bierdurst.org${path}`;
+    if (canonical !== erwartet) errors.push(`Falscher Canonical in ${path}: ${canonical} statt ${erwartet}`);
+  }
+  if (canonicalTarget) {
+    // Ein Canonical auf eine noindex-Seite wird von Google verworfen, und eine
+    // zusammengelegte Seite, die selbst noindex ist, gibt nichts weiter.
+    if (isNoIndex) errors.push(`Zusammengelegte Seite ist noindex, der Canonical verfaellt damit: ${path}`);
+    const zielPfad = canonicalTarget.replace('https://bierdurst.org', '');
+    if (!htmlFiles.includes(zielPfad === '/' ? 'dist/index.html' : `dist${zielPfad}index.html`)) {
+      errors.push(`Canonical-Ziel existiert nicht: ${path} zeigt auf ${canonicalTarget}`);
+    }
+  }
   if (sitemapPaths.has(path)) {
     const expectedOgImage = `https://bierdurst.org/og${path}index.png`;
     if (ogImage !== expectedOgImage) errors.push(`Falsches OG-Bild in ${path}: ${ogImage}`);
@@ -83,7 +105,11 @@ for (const file of htmlFiles) {
   if (path.startsWith('/bier-rechner/') && html.includes('data-calculator') && !html.includes('"@type":"WebApplication"')) errors.push(`WebApplication-Schema fehlt in ${path}.`);
   if (path !== '/404/') {
     if (titles.has(title)) errors.push(`Doppelter Titel: ${title}`); else titles.set(title, path);
-    if (canonicals.has(canonical)) errors.push(`Doppelter Canonical: ${canonical}`); else canonicals.set(canonical, path);
+    // Eine zusammengelegte Seite teilt den Canonical absichtlich mit ihrem
+    // Ziel. Alle uebrigen Doppelungen bleiben ein Fehler.
+    if (!canonicalTarget) {
+      if (canonicals.has(canonical)) errors.push(`Doppelter Canonical: ${canonical}`); else canonicals.set(canonical, path);
+    }
   }
   for (const match of html.matchAll(/href="([^"]+)"/g)) {
     const href = match[1];

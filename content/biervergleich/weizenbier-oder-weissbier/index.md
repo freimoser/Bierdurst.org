@@ -2,6 +2,7 @@
 title: 'Weizenbier oder Weißbier: Ist das dasselbe?'
 slug: /biervergleich/weizenbier-oder-weissbier/
 canonical: https://bierdurst.org/biervergleich/weizenbier-oder-weissbier/
+canonical_target: https://bierdurst.org/biersorten/weizenbier/
 meta_title: 'Weizenbier oder Weißbier: Ist das dasselbe? | BierDurst.org'
 meta_description: 'Weizenbier oder Weißbier: Ist das dasselbe? Geschmack, Alkohol, Gärung, Herkunft, Essen und eine einfache Entscheidungshilfe im direkten Vergleich.'
 category: Biervergleich
@@ -28,6 +29,8 @@ index: true
 # Weizenbier oder Weißbier: Ist das dasselbe?
 
 **Kurz gesagt:** In Deutschland meinen **Weizenbier** und **Weißbier** im Normalfall denselben Bierstil. „Weißbier“ ist besonders in Bayern gebräuchlich, während in anderen Regionen häufiger „Weizenbier“ gesagt wird.
+
+Ausführlich steht das alles auf der Seite [Was ist Weizenbier oder Weißbier?](/biersorten/weizenbier/) – dort findest du Geschmack, Herkunft, Brauweise, Speisen und alle Varianten des Stils an einer Stelle.
 
 ## Warum gibt es zwei Namen?
 
